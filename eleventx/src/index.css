@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  body { @apply bg-chalk font-sans text-ink antialiased; overflow-x: hidden; }
+  :focus-visible { outline: 3px solid #F7A81B; outline-offset: 3px; border-radius: 6px; }
+}
+
+@layer utilities {
+  .spot { animation: sway 9s ease-in-out infinite alternate; }
+  .grain { background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px); background-size: 22px 22px; }
+}
+
+@keyframes sway {
+  from { transform: translateX(-6%) rotate(-3deg); opacity: .85; }
+  to { transform: translateX(6%) rotate(3deg); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .spot { animation: none; }
+}
