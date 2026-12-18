@@ -1127,14 +1127,39 @@ export default function Hero() {
                   duration: reduced ? 0 : 0.5,
                   ease,
                 }}
-                className="order-0 inline-flex max-w-full items-center gap-2 rounded-full border border-[#140A3C]/10 bg-white/85 py-1.5 pl-1.5 pr-3 text-left shadow-sm backdrop-blur-md sm:gap-3 sm:pr-4"
+                className="order-0 relative isolate inline-flex w-fit max-w-full overflow-hidden rounded-full p-px text-left shadow-[0_4px_18px_-8px_rgba(99,52,245,.35)]"
               >
-                <span className="shrink-0 rounded-full bg-[#140A3C] px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wide text-[#FFB800]">
-                  Free
-                </span>
-
-                <span className="text-[10px] font-semibold leading-snug text-[#140A3C]/80 sm:text-xs">
-                  Career-growth community for event professionals
+                <motion.span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-1/2 top-1/2 h-auto w-[120%] aspect-square -translate-x-1/2 -translate-y-1/2"
+                >
+                  <motion.span
+                    className="absolute inset-0 rounded-full"
+                    style={{ background: 'conic-gradient(from 0deg, #e7dfff, #6A54F5, #FF3D6E, #FFB800, #e7dfff)' }}
+                    animate={{ rotate: reduced ? 0 : 360 }}
+                    transition={{ duration: reduced ? 0 : 7, repeat: reduced ? 0 : Infinity, ease: 'linear' }}
+                  />
+                </motion.span>
+                <span className="relative flex min-w-0 items-center gap-2 overflow-hidden rounded-full bg-white/95 py-1.5 pl-1.5 pr-3 backdrop-blur-md sm:gap-3 sm:pr-4">
+                  <motion.span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-violet-200/50 to-transparent"
+                    initial={{ x: '-120%', skewX: -20 }}
+                    animate={reduced ? { opacity: 0 } : { x: ['-120%', '420%', '420%'] }}
+                    transition={{ duration: 5, times: [0, 0.4, 1], repeat: reduced ? 0 : Infinity, ease: 'linear' }}
+                  />
+                  <span className="relative inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#140A3C] px-2.5 py-1.5 text-[10px] font-extrabold uppercase tracking-wide text-[#FFB800] sm:px-3">
+                    <motion.span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 rounded-full bg-[#FFB800]"
+                      animate={reduced ? undefined : { opacity: [0.65, 1, 0.65], boxShadow: ['0 0 0px #FFB800', '0 0 8px #FFB800', '0 0 0px #FFB800'] }}
+                      transition={{ duration: 2.5, repeat: reduced ? 0 : Infinity, ease: 'easeInOut' }}
+                    />
+                    Free
+                  </span>
+                  <span className="relative min-w-0 text-[10px] font-semibold leading-snug text-[#140A3C]/80 sm:text-xs">
+                    Career-growth community for event professionals
+                  </span>
                 </span>
               </motion.div>
 
