@@ -10,6 +10,7 @@ import {
   useTransform,
 } from 'framer-motion'
 import {
+  Play,
   Mic2,
   MessagesSquare,
   Users,
@@ -177,7 +178,7 @@ const tones = {
 }
 
 const gradientText =
-  'bg-gradient-to-r from-[#6A54F5] via-[#E93679] to-[#B86A00] bg-clip-text text-transparent'
+  'bg-gradient-to-r from-[#6334F5] via-[#D51B91] to-[#C75B00] bg-clip-text text-transparent'
 
 const container =
   'relative mx-auto w-full max-w-[1280px] px-4 sm:px-8 lg:px-12'
@@ -295,30 +296,12 @@ function ScrollProgress() {
 
 function HeroBackground() {
   return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden"
-    >
-      <div className="absolute inset-0 bg-[linear-gradient(135deg,#FFFFFF_0%,#F7F4FF_45%,#FFF5ED_100%)]" />
-
-      <div className="absolute -left-40 -top-40 h-[400px] w-[400px] rounded-full bg-[#B4A6FF]/25 blur-[100px]" />
-
-      <div className="absolute -right-40 top-0 h-[450px] w-[450px] rounded-full bg-[#FFB800]/15 blur-[100px]" />
-
-      <div className="absolute bottom-0 left-1/3 h-[300px] w-[300px] rounded-full bg-[#FF3D6E]/10 blur-[100px]" />
-
-      <div
-        className="absolute inset-0 opacity-50"
-        style={{
-          backgroundImage:
-            'linear-gradient(rgba(20,10,60,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(20,10,60,.045) 1px, transparent 1px)',
-          backgroundSize: '52px 52px',
-          maskImage:
-            'linear-gradient(to bottom, black, transparent 90%)',
-        }}
-      />
-
-      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white/70 to-transparent" />
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden bg-[#F8F5FF]">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_85%_35%,#D8C4FF_0%,transparent_48%),linear-gradient(125deg,#FFFFFF_0%,#F5F0FF_55%,#FCE8F4_100%)]" />
+      <div className="absolute -right-[15%] bottom-[-40%] h-[85%] w-[80%] rotate-[-25deg] rounded-[50%] bg-gradient-to-r from-[#FFB800]/40 via-[#E93679]/40 to-[#6A54F5]/70 blur-[45px]" />
+      <div className="absolute -right-[20%] bottom-[-45%] h-[90%] w-[85%] rotate-[-25deg] rounded-[50%] border-[35px] border-white/40" />
+      <div className="absolute -right-[12%] bottom-[-32%] h-[80%] w-[75%] rotate-[-25deg] rounded-[50%] border border-white/80" />
+      <div className="absolute right-8 top-12 h-24 w-24 opacity-60" style={{backgroundImage:'radial-gradient(white 2px, transparent 2px)',backgroundSize:'14px 14px'}} />
     </div>
   )
 }
@@ -367,8 +350,8 @@ function PhoneMockup() {
         className="absolute -inset-5 rounded-[60px] bg-gradient-to-br from-[#6A54F5]/15 via-[#FF3D6E]/15 to-[#FFB800]/20 blur-2xl"
       />
 
-      <div className="relative rounded-[38px] bg-[#140A3C] p-[7px] shadow-[0_35px_70px_-20px_rgba(20,10,60,.45)] ring-1 ring-[#140A3C]/20 sm:rounded-[44px] sm:p-[9px]">
-        <div className="relative overflow-hidden rounded-[31px] bg-[#EFEAE2] sm:rounded-[35px]">
+      <div className="relative rounded-[38px] bg-gradient-to-br from-[#B9A4FF] via-[#32108D] to-[#9D65FF] p-[7px] shadow-[0_30px_65px_-12px_rgba(77,28,190,.55)] ring-2 ring-white/90 sm:rounded-[44px] sm:p-[9px]">
+        <div className="relative overflow-hidden rounded-[31px] bg-[#EEE7FA] sm:rounded-[35px]">
 
           {/* Phone status bar */}
 
@@ -528,7 +511,7 @@ function FloatingCard({
           ease: 'easeInOut',
           delay,
         }}
-        className="group flex items-center gap-3 rounded-2xl border border-white bg-white/90 p-3 pr-5 shadow-[0_18px_45px_-15px_rgba(20,10,60,.25)] backdrop-blur-xl"
+        className="group flex items-center gap-3 rounded-2xl border border-white bg-white/85 p-3 pr-5 shadow-[0_18px_45px_-10px_rgba(91,42,180,.25)] backdrop-blur-xl"
       >
         <IconTile icon={icon} tone={tone} size={42} />
 
@@ -1136,7 +1119,7 @@ export default function Hero() {
         <section
           ref={heroRef}
           id="top"
-          className="relative isolate overflow-hidden pb-10 pt-16 sm:pb-16 sm:pt-24 lg:pb-20 lg:pt-28"
+          className="relative isolate overflow-hidden pb-10 pt-10 sm:pb-14 sm:pt-16 lg:pb-12 lg:pt-16"
         >
           <HeroBackground />
 
@@ -1175,7 +1158,7 @@ export default function Hero() {
                   delay: reduced ? 0 : 0.1,
                   ease,
                 }}
-                className="mx-auto mt-6 max-w-[680px] font-display text-[clamp(1.75rem,5.5vw,3.5rem)] font-extrabold leading-[1.13] tracking-[-0.045em] sm:mt-8 lg:mx-0 lg:text-[clamp(2rem,3.65vw,3.5rem)]"
+                className="mx-auto mt-6 max-w-[680px] font-display text-[clamp(1.75rem,5.5vw,3.5rem)] font-extrabold leading-[1.13] tracking-[-0.045em] sm:mt-8 lg:mx-0 lg:text-[clamp(2rem,4vw,3.75rem)]"
               >
                 <span className="block">
                   You're working hard.
@@ -1185,7 +1168,9 @@ export default function Hero() {
                   className={`mt-2 block pb-1 ${gradientText}`}
                 >
                   <span className="block">Is your career</span>
-                  <span className="block">moving forward?</span>
+                  <span className="relative block w-fit mx-auto lg:mx-0">moving forward?
+                    <svg aria-hidden="true" viewBox="0 0 300 14" preserveAspectRatio="none" className="absolute -bottom-3 right-0 h-3 w-3/4"><path d="M2 12 Q150 -5 298 8" fill="none" stroke="#FF9F1A" strokeWidth="4" strokeLinecap="round" /></svg>
+                  </span>
                 </span>
               </motion.h1>
 
@@ -1199,7 +1184,7 @@ export default function Hero() {
                   delay: reduced ? 0 : 0.2,
                   ease,
                 }}
-                className="mx-auto mt-5 max-w-[590px] text-[14px] leading-[1.8] text-[#140A3C]/70 sm:mt-6 sm:text-lg lg:mx-0"
+                className="mx-auto mt-8 max-w-[590px] text-[14px] leading-[1.8] text-[#140A3C]/70 sm:mt-6 sm:text-lg lg:mx-0"
               >
                 EleventX is a free community for early and
                 mid-career event professionals who want more
@@ -1261,6 +1246,7 @@ export default function Hero() {
                 }}
                 className="mt-8 flex min-w-0 flex-col items-center gap-4 sm:mt-10 lg:items-start"
               >
+                <div className="flex w-full flex-wrap items-center justify-center gap-3 lg:justify-start">
                 <div className="relative max-w-full">
                   <span
                     aria-hidden="true"
@@ -1272,6 +1258,10 @@ export default function Hero() {
                   </div>
                 </div>
 
+                <a href="#eleventx-benefits" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#6A54F5]/50 bg-white/70 px-5 py-3 text-sm font-bold text-[#140A3C] transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#6A54F5]">
+                  <Play size={16} fill="currentColor" /> Explore the Community
+                </a>
+                </div>
                 <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-medium text-[#140A3C]/65 sm:text-sm lg:justify-start">
                   <span className="flex items-center gap-1.5">
                     <ShieldCheck size={15} className="text-[#12B5A0]" />
