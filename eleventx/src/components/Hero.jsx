@@ -566,7 +566,7 @@ function PhoneStage() {
     <div
       onPointerMove={handleMove}
       onPointerLeave={resetTilt}
-      className="relative mx-auto flex w-full max-w-[530px] items-center justify-center px-2 py-10 sm:px-10 sm:py-14"
+      className="relative mx-auto flex w-full max-w-[530px] items-center justify-center px-2 py-2 sm:px-10 sm:py-14"
     >
       <div
         aria-hidden="true"
@@ -863,59 +863,49 @@ function Pillars() {
 ========================================= */
 
 function Journey() {
+  const reduced = useReducedMotion()
   return (
-    <div className="relative mt-20 sm:mt-28">
+    <div className="relative mt-16 sm:mt-24">
       <Reveal className="text-center">
         <SectionLabel>Your growth journey</SectionLabel>
-
-        <H2 className="mt-5">
-          Learn. Ask. Connect.
-          <span className={`ml-2 ${gradientText}`}>
-            Grow.
-          </span>
-        </H2>
-
-        <p className="mt-3 text-sm text-[#140A3C]/60 sm:text-base">
-          Four simple steps toward your next career milestone.
-        </p>
+        <H2 className="mt-4">Learn. Ask. Connect. <span className={gradientText}>Grow.</span></H2>
+        <p className="mt-3 text-sm text-[#140A3C]/65 sm:text-base">Four simple steps toward your next career milestone.</p>
       </Reveal>
-
-      <div className="relative mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-        {journey.map(({ icon, tone, title, text }, index) => (
-          <Reveal
-            key={title}
-            delay={index * 0.08}
-            className="h-full"
-          >
-            <article className="group relative flex h-full flex-col items-center rounded-[24px] border border-[#140A3C]/[0.07] bg-white px-3 py-6 text-center shadow-sm transition-shadow duration-300 hover:shadow-lg sm:p-8">
-
-              <span className="absolute left-3 top-3 text-[10px] font-bold text-[#140A3C]/35 sm:left-5 sm:top-5 sm:text-xs">
-                STEP 0{index + 1}
-              </span>
-
-              <div className="mt-4">
-                <IconTile icon={icon} tone={tone} size={54} />
-              </div>
-
-              <h3 className="mt-5 font-display text-lg font-extrabold sm:text-2xl">
-                {title}
-              </h3>
-
-              <p className="mt-2 text-xs leading-relaxed text-[#140A3C]/60 sm:text-sm">
-                {text}
-              </p>
-
-              {index < journey.length - 1 && (
-                <span
-                  aria-hidden="true"
-                  className="absolute -right-[23px] top-1/2 z-10 hidden h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-[#140A3C]/10 bg-white text-[#6A54F5] shadow-sm lg:flex"
-                >
-                  <ArrowRight size={14} />
-                </span>
-              )}
-            </article>
-          </Reveal>
-        ))}
+      <div className="relative mt-10 sm:mt-14">
+        <div aria-hidden="true" className="absolute bottom-8 left-5 top-8 w-[3px] overflow-hidden rounded-full bg-[#6A54F5]/15 lg:bottom-auto lg:left-[12.5%] lg:right-[12.5%] lg:top-5 lg:h-[3px] lg:w-auto">
+          <div className="h-full w-full origin-top bg-gradient-to-b from-[#FF3D6E] via-[#6A54F5] to-[#FFB800] motion-safe:animate-[exJourneyVertical_8s_linear_infinite] lg:origin-left lg:bg-gradient-to-r lg:motion-safe:animate-[exJourneyHorizontal_8s_linear_infinite]" />
+        </div>
+        <style>{`
+          @keyframes exJourneyVertical { 0% {transform:scaleY(0)} 85%,100% {transform:scaleY(1)} }
+          @keyframes exJourneyHorizontal { 0% {transform:scaleX(0)} 85%,100% {transform:scaleX(1)} }
+          @keyframes exJourneyGlow { 0%,25%,100% {opacity:0} 8%,18% {opacity:1} }
+        `}</style>
+        <ol className="relative grid gap-4 lg:grid-cols-4 lg:gap-5">
+          {journey.map(({ icon, tone, title, text }, index) => {
+            const color = tones[tone]
+            return (
+              <li key={title} className="relative grid min-w-0 grid-cols-[42px_minmax(0,1fr)] items-center gap-3 lg:grid-cols-1 lg:justify-items-center lg:gap-5">
+                <div className="relative z-10 grid h-[42px] w-[42px] place-items-center rounded-full border-2 border-white bg-white text-xs font-black shadow-md" style={{color:color.b}}>
+                  <span aria-hidden="true" className="absolute -inset-1 rounded-full border-2 opacity-0 motion-safe:animate-[exJourneyGlow_8s_linear_infinite]" style={{borderColor:color.b, animationDelay:`${index*2}s`}} />
+                  0{index+1}
+                </div>
+                <Reveal delay={index*0.1} className="h-full w-full min-w-0">
+                  <motion.article whileHover={reduced ? undefined : {y:-5}} className="group relative flex h-full min-w-0 items-center gap-3 overflow-hidden rounded-[22px] border border-white bg-white/90 p-4 shadow-[0_12px_35px_-22px_rgba(20,10,60,.4)] sm:p-6 lg:min-h-[220px] lg:flex-col lg:justify-center lg:gap-4 lg:text-center">
+                    <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[22px] border-2 opacity-0 motion-safe:animate-[exJourneyGlow_8s_linear_infinite]" style={{borderColor:color.b,boxShadow:`inset 0 0 28px ${color.shadow}`,animationDelay:`${index*2}s`}} />
+                    <div aria-hidden="true" className="absolute -right-8 -top-8 h-24 w-24 rounded-full blur-2xl" style={{background:color.soft}} />
+                    <div className="relative shrink-0"><IconTile icon={icon} tone={tone} size={50} /></div>
+                    <div className="relative min-w-0">
+                      <span className="text-[10px] font-bold uppercase tracking-widest" style={{color:color.b}}>Step 0{index+1}</span>
+                      <h3 className="mt-1 font-display text-xl font-extrabold sm:text-2xl">{title}</h3>
+                      <p className="mt-1 text-xs leading-relaxed text-[#140A3C]/65 sm:text-sm">{text}</p>
+                    </div>
+                    <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px]" style={{background:`linear-gradient(90deg,${color.a},${color.b})`}} />
+                  </motion.article>
+                </Reveal>
+              </li>
+            )
+          })}
+        </ol>
       </div>
     </div>
   )
@@ -1119,16 +1109,16 @@ export default function Hero() {
         <section
           ref={heroRef}
           id="top"
-          className="relative isolate overflow-hidden pb-10 pt-10 sm:pb-14 sm:pt-16 lg:pb-12 lg:pt-16"
+          className="relative isolate overflow-hidden pb-6 pt-24 sm:pb-14 sm:pt-28 lg:pb-12 lg:pt-28"
         >
           <HeroBackground />
 
           <div
-            className={`${container} grid min-w-0 items-center gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)] lg:gap-8`}
+            className={`${container} grid min-w-0 items-center gap-3 sm:gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)] lg:gap-8`}
           >
             {/* LEFT CONTENT */}
 
-            <div className="relative z-10 min-w-0 text-center lg:text-left">
+            <div className="relative z-10 flex min-w-0 flex-col items-center text-center lg:items-start lg:text-left">
 
               <motion.div
                 initial={reduced ? false : { opacity: 0, y: 12 }}
@@ -1137,7 +1127,7 @@ export default function Hero() {
                   duration: reduced ? 0 : 0.5,
                   ease,
                 }}
-                className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#140A3C]/10 bg-white/85 py-1.5 pl-1.5 pr-3 text-left shadow-sm backdrop-blur-md sm:gap-3 sm:pr-4"
+                className="order-0 inline-flex max-w-full items-center gap-2 rounded-full border border-[#140A3C]/10 bg-white/85 py-1.5 pl-1.5 pr-3 text-left shadow-sm backdrop-blur-md sm:gap-3 sm:pr-4"
               >
                 <span className="shrink-0 rounded-full bg-[#140A3C] px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wide text-[#FFB800]">
                   Free
@@ -1158,18 +1148,29 @@ export default function Hero() {
                   delay: reduced ? 0 : 0.1,
                   ease,
                 }}
-                className="mx-auto mt-6 max-w-[680px] font-display text-[clamp(1.75rem,5.5vw,3.5rem)] font-extrabold leading-[1.13] tracking-[-0.045em] sm:mt-8 lg:mx-0 lg:text-[clamp(2rem,4vw,3.75rem)]"
+                className="order-1 mx-auto mt-4 max-w-[680px] font-display text-[clamp(1.35rem,6.8vw,1.95rem)] font-extrabold leading-[1.13] tracking-[-0.045em] sm:mt-8 sm:text-[clamp(1.75rem,5.5vw,3.5rem)] lg:mx-0 lg:text-[clamp(2rem,4vw,3.75rem)]"
               >
-                <span className="block">
+                <span className="block whitespace-nowrap sm:hidden">
+                  You're working hard. Is
+                </span>
+                <span className="hidden sm:block">
                   You're working hard.
                 </span>
 
                 <span
-                  className={`mt-2 block pb-1 ${gradientText}`}
+                  className={`mt-1 block pb-1 ${gradientText}`}
                 >
-                  <span className="block">Is your career</span>
-                  <span className="relative block w-fit mx-auto lg:mx-0">moving forward?
-                    <svg aria-hidden="true" viewBox="0 0 300 14" preserveAspectRatio="none" className="absolute -bottom-3 right-0 h-3 w-3/4"><path d="M2 12 Q150 -5 298 8" fill="none" stroke="#FF9F1A" strokeWidth="4" strokeLinecap="round" /></svg>
+                  <span className="block whitespace-nowrap sm:hidden">
+                    your career{' '}
+                    <span className="relative inline-block">moving forward?
+                      <svg aria-hidden="true" viewBox="0 0 300 14" preserveAspectRatio="none" className="absolute -bottom-3 right-0 h-3 w-3/4"><path d="M2 12 Q150 -5 298 8" fill="none" stroke="#FF9F1A" strokeWidth="4" strokeLinecap="round" /></svg>
+                    </span>
+                  </span>
+                  <span className="hidden sm:block">
+                    <span className="block">Is your career</span>
+                    <span className="relative block w-fit mx-auto lg:mx-0">moving forward?
+                      <svg aria-hidden="true" viewBox="0 0 300 14" preserveAspectRatio="none" className="absolute -bottom-3 right-0 h-3 w-3/4"><path d="M2 12 Q150 -5 298 8" fill="none" stroke="#FF9F1A" strokeWidth="4" strokeLinecap="round" /></svg>
+                    </span>
                   </span>
                 </span>
               </motion.h1>
@@ -1184,7 +1185,7 @@ export default function Hero() {
                   delay: reduced ? 0 : 0.2,
                   ease,
                 }}
-                className="mx-auto mt-8 max-w-[590px] text-[14px] leading-[1.8] text-[#140A3C]/70 sm:mt-6 sm:text-lg lg:mx-0"
+                className="order-2 mx-auto mt-5 max-w-[590px] text-[clamp(0.875rem,3.8vw,1.05rem)] font-semibold leading-[1.55] text-[#140A3C]/80 sm:mt-6 sm:text-lg lg:mx-0"
               >
                 EleventX is a free community for early and
                 mid-career event professionals who want more
@@ -1202,7 +1203,7 @@ export default function Hero() {
                   delay: reduced ? 0 : 0.3,
                   ease,
                 }}
-                className="mt-7 flex flex-wrap justify-center gap-2 sm:gap-3 lg:justify-start"
+                className="order-4 w-full mt-3 grid grid-cols-3 divide-x divide-[#140A3C]/10 overflow-hidden rounded-2xl border border-[#140A3C]/10 bg-white/90 shadow-sm sm:mt-7 sm:flex sm:flex-wrap sm:justify-center sm:gap-3 sm:divide-x-0 sm:overflow-visible sm:rounded-none sm:border-0 sm:bg-transparent sm:shadow-none lg:justify-start"
               >
                 {[
                   {
@@ -1223,11 +1224,11 @@ export default function Hero() {
                 ].map(({ icon, tone, text }) => (
                   <span
                     key={text}
-                    className="group flex max-w-full items-center gap-2 rounded-full border border-white bg-white/90 py-1.5 pl-1.5 pr-3 shadow-[0_8px_20px_-12px_rgba(20,10,60,.25)] backdrop-blur-md sm:pr-4"
+                    className="group flex min-w-0 flex-col items-center justify-center gap-1.5 px-1 py-2.5 text-center sm:flex-row sm:gap-2 sm:rounded-full sm:border sm:border-white sm:bg-white/90 sm:py-1.5 sm:pl-1.5 sm:pr-4 sm:shadow-sm"
                   >
                     <IconTile icon={icon} tone={tone} size={32} />
 
-                    <span className="text-[11px] font-bold leading-snug sm:text-xs">
+                    <span className="text-[10px] font-bold leading-tight sm:text-xs">
                       {text}
                     </span>
                   </span>
@@ -1244,25 +1245,25 @@ export default function Hero() {
                   delay: reduced ? 0 : 0.4,
                   ease,
                 }}
-                className="mt-8 flex min-w-0 flex-col items-center gap-4 sm:mt-10 lg:items-start"
+                className="order-3 mt-4 flex w-full min-w-0 flex-col items-center gap-2 sm:order-5 sm:mt-8 sm:gap-4 lg:items-start"
               >
-                <div className="flex w-full flex-wrap items-center justify-center gap-3 lg:justify-start">
-                <div className="relative max-w-full">
+                <div className="flex w-full flex-col items-stretch gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-3 lg:justify-start">
+                <div className="relative w-full max-w-full sm:w-auto">
                   <span
                     aria-hidden="true"
                     className="pointer-events-none absolute -inset-2 rounded-full bg-gradient-to-r from-[#FF3D6E]/25 to-[#FFB800]/30 blur-xl"
                   />
 
-                  <div className="relative">
+                  <div className="relative [&>a]:!flex [&>a]:!w-full [&>a]:!justify-center [&>button]:!flex [&>button]:!w-full [&>button]:!justify-center">
                     <Cta>JOIN EleventX FREE</Cta>
                   </div>
                 </div>
 
-                <a href="#eleventx-benefits" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#6A54F5]/50 bg-white/70 px-5 py-3 text-sm font-bold text-[#140A3C] transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#6A54F5]">
+                <a href="#eleventx-benefits" className="inline-flex w-full min-h-[44px] sm:w-auto sm:min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#6A54F5]/50 bg-white/70 px-5 py-3 text-sm font-bold text-[#140A3C] transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#6A54F5]">
                   <Play size={16} fill="currentColor" /> Explore the Community
                 </a>
                 </div>
-                <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-medium text-[#140A3C]/65 sm:text-sm lg:justify-start">
+                <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[10px] font-medium text-[#140A3C]/65 sm:text-sm lg:justify-start">
                   <span className="flex items-center gap-1.5">
                     <ShieldCheck size={15} className="text-[#12B5A0]" />
                     ₹0 Registration
@@ -1285,7 +1286,7 @@ export default function Hero() {
 
           {/* Scroll button */}
 
-          <div className="relative mt-8 flex justify-center sm:mt-12">
+          <div className="relative mt-4 flex justify-center sm:mt-12">
             <a
               href="#eleventx-benefits"
               aria-label="Explore community benefits"
