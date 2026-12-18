@@ -39,5 +39,5 @@ export const Section = ({ id, tone = 'chalk', children, className = '' }) => (
 )
 
 export const H2 = ({ children, className = '' }) => (
-  <h2 className={`font-display text-[1.85rem] font-extrabold leading-[1.1] tracking-tight [text-wrap:balance] sm:text-5xl ${className}`}>{children}</h2>
+  <h2 className={`font-display text-[clamp(1.75rem,5.5vw,3.5rem)] font-extrabold leading-[1.13] tracking-[-0.045em] [text-wrap:balance] lg:text-[clamp(2rem,3.65vw,3.5rem)] ${className}`}>{children}</h2>
 )

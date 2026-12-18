@@ -1,11 +1,11 @@
-import { Cta, Reveal } from './ui'
+import { Cta, H2, Reveal } from './ui'
 
 export default function FinalCta() {
   return (
     <>
       <section className="relative overflow-hidden bg-marigold text-ink">
         <Reveal className="mx-auto max-w-4xl px-5 py-16 text-center sm:px-8 sm:py-24">
-          <h2 className="font-display text-[1.85rem] font-extrabold leading-[1.1] [text-wrap:balance] sm:text-5xl">Don’t wait until you feel stuck to start thinking about your career.</h2>
+          <H2>Don’t wait until you feel stuck to start thinking about your career.</H2>
           <p className="mx-auto mt-5 max-w-xl text-lg">You don’t need a perfect plan. You don’t need all the answers. You just need to take the next useful step.</p>
           <p className="mt-5 font-display text-xl font-bold">Join EleventX today.</p>
           <p className="mx-auto mt-1 max-w-xl">Meet people. Learn from experience. Ask better questions. Build better skills. Create your next career move.</p>
