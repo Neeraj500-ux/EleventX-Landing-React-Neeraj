@@ -196,14 +196,6 @@ function AudienceCard({ icon: Icon, title, text, index, total, reduce }) {
           <div className="absolute inset-5 rounded-full border" style={{ borderColor: accent.line }} />
           <div className="absolute inset-10 rounded-full border" style={{ borderColor: accent.line }} />
         </div>
-        {/* big outline number watermark */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-6 right-3 select-none font-display text-[96px] font-extrabold leading-none tracking-[-0.06em] sm:text-[120px]"
-          style={{ color: 'transparent', WebkitTextStroke: `1.5px ${accent.line}`, opacity: 0.75 }}
-        >
-          {String(index + 1).padStart(2, '0')}
-        </span>
         {/* shine sweep on hover (desktop) */}
         <span
           aria-hidden="true"
@@ -216,8 +208,8 @@ function AudienceCard({ icon: Icon, title, text, index, total, reduce }) {
           style={{ background: `linear-gradient(90deg, transparent, ${accent.main}, transparent)` }}
         />
 
-        {/* header row: icon + number */}
-        <div className="relative flex items-start justify-between gap-3" style={{ transform: 'translateZ(30px)' }}>
+        {/* Card icon */}
+        <div className="relative flex" style={{ transform: 'translateZ(30px)' }}>
           <div className="relative">
             <span
               aria-hidden="true"
@@ -244,13 +236,6 @@ function AudienceCard({ icon: Icon, title, text, index, total, reduce }) {
               />
             </motion.span>
           </div>
-
-          <span
-            className="rounded-full border px-2.5 py-1 text-[11px] font-bold tracking-[0.18em]"
-            style={{ color: accent.text, borderColor: accent.line, background: accent.tint }}
-          >
-            {String(index + 1).padStart(2, '0')}
-          </span>
         </div>
 
         {/* content */}
