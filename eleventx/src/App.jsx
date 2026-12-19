@@ -1,6 +1,7 @@
 import { MotionConfig } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import VideoIntro from './components/VideoIntro'
 import Problem from './components/Problem'
 import Idea from './components/Idea'
 import Audience from './components/Audience'
@@ -19,6 +20,7 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
+        <VideoIntro />
         <Problem />
         <Idea />
         <Audience />
