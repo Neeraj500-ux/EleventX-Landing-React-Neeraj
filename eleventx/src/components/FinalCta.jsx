@@ -14,7 +14,7 @@ export default function FinalCta() {
         </Reveal>
       </section>
       <footer className="bg-ink px-5 py-8 text-center text-sm text-white/70">
-        <p className="font-display text-xl font-extrabold text-white">Eleven<span className="text-marigold">X</span></p>
+        <img src="/Neeraj.png" alt="EleventX" width="2172" height="724" className="mx-auto mb-3 w-48 rounded-xl bg-white" />
         <p className="mt-1">The Career Growth Community for Event Professionals</p>
       </footer>
     </>

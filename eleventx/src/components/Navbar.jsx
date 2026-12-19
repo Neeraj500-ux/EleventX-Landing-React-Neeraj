@@ -21,31 +21,9 @@ function Logo() {
     <a
       href="#top"
       aria-label="EleventX home"
-      className="group flex shrink-0 items-center gap-2.5"
+      className="block w-36 shrink sm:w-48"
     >
-      <span className="relative grid h-10 w-10 shrink-0 place-items-center rounded-[13px] bg-[#140A3C] shadow-[0_6px_15px_rgba(20,10,60,0.2)] transition-transform duration-500 motion-safe:group-hover:-rotate-6 sm:h-11 sm:w-11">
-
-        <span className="absolute inset-0 rounded-[13px] bg-gradient-to-br from-white/15 to-transparent" />
-
-        <span className="relative font-display text-lg font-black tracking-[-0.12em] text-[#FFB800]">
-          11<span className="text-white">X</span>
-        </span>
-
-        <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-[#FF3D6E] ring-2 ring-white" />
-      </span>
-
-      <span className="flex flex-col">
-        <span className="font-display text-[21px] font-extrabold leading-none tracking-[-0.055em] text-[#140A3C] sm:text-[25px]">
-          Eleven
-          <span className="bg-gradient-to-r from-[#FF3D6E] to-[#FFB800] bg-clip-text text-transparent">
-            X
-          </span>
-        </span>
-
-        <span className="mt-1 hidden text-[8px] font-bold uppercase tracking-[0.18em] text-[#140A3C]/45 sm:block">
-          Learn. Connect. Grow.
-        </span>
-      </span>
+      <img src="/Neeraj.png" alt="EleventX" width="2172" height="724" className="w-full" />
     </a>
   )
 }
