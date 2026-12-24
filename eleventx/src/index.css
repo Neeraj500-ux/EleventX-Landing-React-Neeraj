@@ -3,22 +3,47 @@
 @tailwind utilities;
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
-  body { @apply bg-chalk font-sans text-ink antialiased; overflow-x: hidden; }
-  :focus-visible { outline: 3px solid #F7A81B; outline-offset: 3px; border-radius: 6px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  body { @apply bg-white font-sans text-ink antialiased; }
+  :focus-visible { outline: 3px solid #f7a81b; outline-offset: 3px; }
+  summary::-webkit-details-marker { display: none; }
 }
 
-@layer utilities {
-  .spot { animation: sway 9s ease-in-out infinite alternate; }
-  .grain { background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px); background-size: 22px 22px; }
+@layer components {
+  .split { @apply grid items-center gap-7 lg:grid-cols-2 lg:gap-16; }
+  .accent { color: #602866; }
+  .label { @apply mb-4 flex items-center gap-3 text-xs font-extrabold uppercase tracking-[.15em]; }
+  .label::before {
+    content: '';
+    width: 7px;
+    height: 17px;
+    margin: 0 12px 0 3px;
+    background: #ff8000;
+    box-shadow: 10px 0 #a76bb0;
+    transform: skewX(-30deg);
+  }
 }
 
-@keyframes sway {
-  from { transform: translateX(-6%) rotate(-3deg); opacity: .85; }
-  to { transform: translateX(6%) rotate(3deg); opacity: 1; }
+.join { clip-path: polygon(11px 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%,0 11px); }
+.join:focus-visible { box-shadow: inset 0 0 0 4px #1772ee; }
+.join.compact { @apply min-h-11 px-3 text-sm sm:px-5; }
+.join.inverse { @apply bg-ink text-white hover:bg-[#002f83]; }
+.hero { background: linear-gradient(116deg, white 20%, #fff3df); }
+.hero::before, .cross::before {
+  content: '';
+  position: absolute;
+  inset: auto -25% -2rem; height: 42rem;
+  background: linear-gradient(130deg,#ff8000 18%,#ffb238 45%,#602866 45%,#002f83 85%);
+  clip-path: polygon(0 0,29% 0,50% 32%,71% 0,100% 0,65% 50%,100% 100%,71% 100%,50% 68%,29% 100%,0 100%,35% 50%);
+  z-index: -1;
 }
-
+.cross::before { height: auto; inset: 0 -10% 0 51%; z-index: 0; opacity: .19; }
+@media (max-width: 639px) { .hero::before { height: 40rem; } }
+@media (min-width: 1024px) {
+  .hero::before { height: auto; inset: 0 -7% 0 52%; }
+  .cross::before { inset-inline: 61% -5%; opacity: .55; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .spot { animation: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

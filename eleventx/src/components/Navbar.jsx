@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion, useScroll, useSpring, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight } from 'lucide-react'
-
-import { JOIN_URL } from '../config'
+import { Cta } from './ui'
 
 const ease = [0.22, 1, 0.36, 1]
 
@@ -19,28 +17,6 @@ function Logo() {
   )
 }
 
-/* Isi button ko baaki sections me bhi use karein */
-export function JoinButton({ label = 'Join Free', className = '' }) {
-  return (
-    <a
-      href={JOIN_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      style={cut(10)}
-      className={`group inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap bg-[#140A3C] px-3.5 text-xs font-bold text-white transition-colors duration-300 hover:bg-[#6A54F5] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#FFB800] sm:px-5 sm:text-sm ${className}`}
-    >
-      {label}
-      <ArrowUpRight
-        size={16}
-        strokeWidth={2.5}
-        aria-hidden="true"
-        className="text-[#FFB800] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-      />
-    </a>
-  )
-}
-
-/* Glowing green community indicator */
 function CommunityDot() {
   return (
     <div className="flex items-center gap-2">
@@ -88,14 +64,14 @@ export default function Navbar() {
             <Logo />
             <div className="flex shrink-0 items-center gap-3 sm:gap-5">
               <CommunityDot />
-              <JoinButton />
+              <Cta className="compact">Join Free</Cta>
             </div>
           </nav>
 
           <motion.div
             style={{ scaleX: progress }}
             aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-gradient-to-r from-[#6A54F5] via-[#FF3D6E] to-[#FFB800]"
+            className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-gradient-to-r from-[#002f83] via-[#602866] to-marigold"
           />
         </div>
       </motion.div>

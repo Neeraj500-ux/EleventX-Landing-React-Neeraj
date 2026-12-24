@@ -1,36 +1,29 @@
-import { useState } from 'react'
-import { Plus } from 'lucide-react'
-import { AnimatePresence, motion } from 'framer-motion'
 import { Section, H2 } from './ui'
-import { faqs } from '../data'
+import { Plus } from 'lucide-react'
+
+const questions = [
+  ['Is EleventX really free?', 'Yes. There’s no membership fee or required course purchase.'],
+  ['Who can join?', 'Anyone working in events, from new coordinators to experienced team leads. There’s no minimum experience requirement.'],
+  ['Is EleventX a recruitment platform?', 'No. EleventX focuses on learning and peer conversations. We don’t recruit candidates or promise placements.'],
+  ['What happens after I join?', 'Look for updates in WhatsApp about upcoming masterclasses, live Q&A sessions and community activities.'],
+  ['Are the sessions live?', 'Yes. You can bring questions to live masterclasses and Q&A sessions.'],
+  ['Who can see my WhatsApp details?', 'Treat your phone number and profile as potentially visible to admins and people in groups you join. Review your WhatsApp privacy settings before joining and avoid sharing confidential client details.'],
+]
 
 export default function Faq() {
-  const [open, setOpen] = useState(0)
   return (
     <Section id="faq">
-      <div className="mx-auto max-w-3xl">
-        <H2>Frequently Asked Questions</H2>
-        <div className="mt-8 divide-y divide-ink/10 border-y border-ink/10">
-          {faqs.map(([q, a], i) => {
-            const isOpen = open === i
-            return (
-              <div key={q}>
-                <h3>
-                  <button className="flex min-h-14 w-full items-center justify-between gap-4 py-4 text-left font-display text-lg font-bold" aria-expanded={isOpen} aria-controls={`faq-${i}`} onClick={() => setOpen(isOpen ? -1 : i)}>
-                    {q}
-                    <Plus className={`h-5 w-5 shrink-0 text-hibiscus transition-transform ${isOpen ? 'rotate-45' : ''}`} aria-hidden="true" />
-                  </button>
-                </h3>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div id={`faq-${i}`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.25 }} className="overflow-hidden">
-                      <p className="pb-5 leading-relaxed text-ink/75">{a}</p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            )
-          })}
+      <div className="grid gap-6 lg:grid-cols-[1fr_1.6fr]">
+        <H2>Frequently asked questions</H2>
+        <div className="divide-y divide-ink/15 border-y border-ink/15">
+          {questions.map(([question, answer]) => (
+            <details key={question} className="group">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-bold">
+                {question}<Plus aria-hidden="true" className="shrink-0 group-open:rotate-45" />
+              </summary>
+              <p className="pb-5 text-ink/80">{answer}</p>
+            </details>
+          ))}
         </div>
       </div>
     </Section>

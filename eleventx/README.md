@@ -1,26 +1,16 @@
-# EleventX Landing Page
+# EleventX landing page
 
-Landing page for EleventX, a free career-growth community for event professionals.
-Built with React 18, Vite, Tailwind CSS, Framer Motion and Lucide React.
+Run `npm ci`, then `npm run dev`. Build with `npm run build` and preview with `npm run preview`.
 
-## Run
+## Launch setup
 
-```bash
-npm install
-npm run dev      # development server
-npm run build    # production build in /dist
-npm run preview  # preview the production build
-```
+Set these public Vite variables in .env.local or the build environment and rebuild. Never include secrets.
 
-## Required before deploying
+- VITE_WHATSAPP_INVITE — full WhatsApp community invitation. The fallback only opens the WhatsApp domain.
+- VITE_INTRO_YOUTUBE_ID — 11-character introduction video ID. The player loads on request.
+- VITE_ANALYTICS_PATH — optional same-origin POST path for page_view and join_click.
+- VITE_ADS_PATH — optional same-origin POST path for join_click.
 
-Set the real WhatsApp community invite link in `src/config.js` (`JOIN_URL`). Every
-"Join" button reads from this one value. No API keys or backend are needed.
+Provide actual collector routes separately. Both purposes are off by default. Configuring a route exposes its opt-in checkbox under footer privacy preferences. Events send JSON with event and section fields. Clicks indicate intent only. Test consent, withdrawal, endpoint delivery and provider configuration before launch.
 
-## Structure
-
-- `src/config.js` - WhatsApp invite link
-- `src/data.js` - page copy lists
-- `src/components/` - one component per section, plus `ui.jsx` (shared Reveal, Cta, Section, H2)
-
-Motion respects the visitor's reduced-motion setting.
+Add founder name, approved bio and photo path in src/config.js. Confirm tagline, masterclass topics and brand styling before publishing.
