@@ -9,9 +9,9 @@ const item = {
 }
 
 const perks = [
-  { Icon: Mic, text: 'Live masterclasses', note: 'Learn from experienced professionals', tone: 'from-[#6A54F5] to-[#9B6BFF]' },
-  { Icon: MessageCircle, text: 'Career questions', note: 'Ask what you really want to know', tone: 'from-[#FF3D6E] to-[#FF7A8A]' },
-  { Icon: Users, text: 'Industry network', note: 'Connect with people who get events', tone: 'from-[#FF8A1A] to-[#FFB800]' },
+  { Icon: Mic, text: 'Live masterclasses', note: 'Learn from experienced professionals' },
+  { Icon: MessageCircle, text: 'Career questions', note: 'Ask what you really want to know' },
+  { Icon: Users, text: 'Industry network', note: 'Connect with people who get events' },
 ]
 
 const badges = [
@@ -110,21 +110,18 @@ export default function AboutUs() {
               A free community where you can learn from experienced professionals who understand the event industry.
             </motion.p>
 
-            <ul className="mt-7 grid gap-3 sm:grid-cols-3">
-              {perks.map(({ Icon, text, note, tone }) => (
-                <motion.li key={text} variants={item} whileHover={{ y: -6 }} whileTap={{ scale: 0.98 }}
-                  className="relative flex items-center gap-4 overflow-hidden rounded-2xl border border-[#6A54F5]/15 bg-white p-4 shadow-[0_14px_30px_-18px_rgba(20,10,60,0.4)] sm:flex-col sm:items-start sm:gap-3">
-                  <span aria-hidden="true" className={`absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b sm:inset-x-0 sm:bottom-auto sm:h-1.5 sm:w-auto sm:bg-gradient-to-r ${tone}`} />
-                  <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br text-white shadow-md ${tone}`}>
-                    <Icon size={22} />
+            <motion.ul variants={item}
+              className="mt-7 divide-y divide-white/10 rounded-3xl bg-[#140A3C] px-5 text-white shadow-[0_24px_45px_-22px_rgba(20,10,60,0.7)] sm:grid sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-0 sm:py-5">
+              {perks.map(({ Icon, text, note }) => (
+                <li key={text} className="flex items-start gap-4 py-5 sm:flex-col sm:gap-3 sm:px-5 sm:py-1">
+                  <Icon size={26} strokeWidth={1.75} className="shrink-0 text-[#FFB800]" />
+                  <span>
+                    <span className="block text-base font-bold leading-tight">{text}</span>
+                    <span className="mt-1.5 block text-[13px] leading-snug text-white/70">{note}</span>
                   </span>
-                  <span className="min-w-0">
-                    <span className="block text-[15px] font-extrabold leading-tight">{text}</span>
-                    <span className="mt-1 block text-[13px] leading-snug text-[#140A3C]/65">{note}</span>
-                  </span>
-                </motion.li>
+                </li>
               ))}
-            </ul>
+            </motion.ul>
 
             <motion.div variants={item} className="mt-7 flex justify-start">
               <motion.div {...loop({ scale: [1, 1.05, 1] }, 2)} className="relative w-full overflow-hidden rounded-full sm:w-auto">
