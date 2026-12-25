@@ -1,117 +1,136 @@
 import { useEffect, useState } from 'react'
 import { motion, useReducedMotion, useMotionValue, useTransform, useSpring } from 'framer-motion'
-import { Mic2, MessagesSquare, Users, TrendingUp, CheckCheck, Lock, Video, ArrowRight, ArrowDown, Sparkles } from 'lucide-react'
+import { Mic2, MessagesSquare, Users, TrendingUp, CheckCheck, Lock, Video, ArrowRight, ArrowDown, Sparkles, Wifi, BatteryFull, Signal, ChevronLeft, MoreVertical, Smile } from 'lucide-react'
 import { Cta } from './ui'
 
 const ease = [0.22, 1, 0.36, 1]
-const loop = (duration, delay = 0) => ({ duration, delay, repeat: Infinity, ease: 'easeInOut' })
-
+// icon, label, main colour, light colour
 const features = [
-  [Mic2, 'Live masterclasses', '#FF3D6E'],
-  [MessagesSquare, 'Live Q&A sessions', '#6A54F5'],
-  [Users, 'Like-minded peers', '#FF9F1A'],
+  [Mic2, 'Live masterclasses', '#FF3D6E', '#FF8FAB'],
+  [MessagesSquare, 'Live Q&A sessions', '#5B45F0', '#9C8CFF'],
+  [Users, 'Like-minded peers', '#F27A00', '#FFC14D'],
 ]
+const loop = (duration, delay = 0) => ({ duration, delay, repeat: Infinity, ease: 'easeInOut' })
+const tile = (a, b) => ({ background: `linear-gradient(145deg,${b},${a})`, boxShadow: `inset 0 1px 1px rgba(255,255,255,.7), 0 8px 18px -5px ${a}99` })
+const ribbons = ['bg-white text-[#140A3C]', 'bg-[#ff8000] text-[#140A3C]', 'bg-[#602866] text-white']
+const cutCorner = 'polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)'
+const gradientText = 'bg-[linear-gradient(105deg,#002f83_5%,#6A54F5_55%,#602866_100%)] bg-clip-text text-transparent'
 
-/* Chat messages appear one by one, then replay */
+/* ---------- Chat ---------- */
 function useChatStep(total) {
   const reduced = useReducedMotion()
   const [step, setStep] = useState(0)
   useEffect(() => {
     if (reduced) return
-    const id = setTimeout(() => setStep((s) => (s >= total ? 0 : s + 1)), step === total ? 3500 : 1200)
-    return () => clearTimeout(id)
+    const t = setTimeout(() => setStep((s) => (s >= total ? 0 : s + 1)), step === total ? 6500 : 1300)
+    return () => clearTimeout(t)
   }, [step, total, reduced])
   return reduced ? total : step
 }
 
 function Bubble({ show, outgoing, children }) {
   return (
-    <motion.div initial={false}
-      animate={show ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 16, scale: 0.8 }}
-      transition={{ type: 'spring', stiffness: 280, damping: 20 }}
+    <motion.div
+      initial={false}
+      animate={show ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 10, scale: 0.94 }}
+      transition={{ duration: 0.4, ease }}
       style={{ originX: outgoing ? 1 : 0 }}
-      className={`w-fit max-w-[94%] rounded-2xl px-3 py-2.5 text-[11px] leading-relaxed shadow-sm sm:text-xs ${outgoing ? 'ml-auto rounded-tr-sm bg-[#D9F8C8]' : 'rounded-tl-sm bg-white'}`}>
+      className={`w-fit max-w-[92%] px-3 py-2 text-[11px] font-medium leading-[1.5] shadow-[0_3px_8px_rgba(20,10,60,.08)] sm:text-xs ${outgoing ? 'ml-auto rounded-[14px] rounded-tr-[3px] bg-[#D9F8C8]' : 'rounded-[14px] rounded-tl-[3px] bg-white'}`}
+    >
       {children}
     </motion.div>
   )
 }
 
+/* ---------- Phone ---------- */
 function PhoneMockup() {
   const reduced = useReducedMotion()
   const step = useChatStep(5)
+
   return (
-    <div className="relative mx-auto w-full max-w-[270px] rounded-[42px] bg-gradient-to-br from-[#602866] via-[#171537] to-[#002f83] p-2 shadow-[0_35px_70px_-15px_rgba(17,23,67,.45)] ring-2 ring-white/90 sm:max-w-[300px]">
-      <div className="overflow-hidden rounded-[34px] bg-[#F6F1EB]">
-        <div className="relative flex h-10 items-center justify-between bg-[#140A3C] px-5 text-[10px] font-semibold text-white">
-          <span>9:41</span>
-          <span className="absolute left-1/2 top-2 h-[19px] w-[78px] -translate-x-1/2 rounded-full bg-black" />
-          <span>5G</span>
-        </div>
-        <div className="flex items-center gap-2.5 bg-[#140A3C] px-3 pb-4 pt-2 text-white">
-          <img src="/favicon.svg" alt="" className="h-10 w-10 shrink-0" />
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-[12px] font-bold sm:text-sm">EleventX Community</p>
-            <p className="mt-0.5 text-[9px] text-white/60 sm:text-[10px]">{step < 5 ? 'typing…' : 'Event professionals · Free to join'}</p>
-          </div>
-          <Video size={17} className="shrink-0 text-white/80" />
-        </div>
+    <div className="relative mx-auto w-full max-w-[255px] min-[400px]:max-w-[270px] sm:max-w-[290px] lg:max-w-[300px]">
+      <div aria-hidden="true" className="absolute -left-[3px] top-[20%] h-12 w-1 rounded-l bg-[#602866]" />
+      <div aria-hidden="true" className="absolute -right-[3px] top-[26%] h-16 w-1 rounded-r bg-[#171537]" />
 
-        <div className="space-y-3 px-3 py-4 text-[#140A3C]" style={{ backgroundImage: 'radial-gradient(rgba(20,10,60,.055) 1px, transparent 1px)', backgroundSize: '14px 14px' }}>
-          <div className="mx-auto flex w-fit items-center gap-1.5 rounded-full bg-white/80 px-3 py-1.5 text-[9px] text-[#140A3C]/60">
-            <Lock size={10} /> A community for event professionals
-          </div>
-          <Bubble show={step >= 1}>Welcome to EleventX! 👋</Bubble>
-          <Bubble show={step >= 2}>
-            <div className="mb-2 flex items-center justify-between gap-3 rounded-lg bg-[#FFF0F3] p-2 text-[10px] font-bold text-[#D62A60]">
-              <span className="flex items-center gap-1.5"><Mic2 size={13} /> Live masterclass</span>
-              <span aria-hidden="true" className="flex items-center gap-[2px]">
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <motion.span key={i} className="h-3 w-[2px] rounded-full bg-[#FF3D6E]"
-                    animate={reduced ? undefined : { scaleY: [0.3, 1, 0.3] }} transition={loop(0.8, i * 0.12)} />
-                ))}
+      <div className="relative rounded-[42px] bg-[linear-gradient(145deg,#d9d3ea,#3b2a5c_18%,#140A3C_60%,#8b6bb0)] p-[3px] shadow-[0_40px_70px_-22px_rgba(20,10,60,.55)]">
+        <div className="rounded-[39px] bg-[#0c0720] p-[5px]">
+          <div className="relative overflow-hidden rounded-[34px] bg-[#F6F1EB]">
+            <div className="relative flex h-10 items-center justify-between bg-[#140A3C] px-5 text-[10px] font-semibold text-white">
+              <span>9:41</span>
+              <span aria-hidden="true" className="absolute left-1/2 top-[9px] h-[18px] w-[72px] -translate-x-1/2 rounded-full bg-black" />
+              <span className="flex items-center gap-1"><Signal size={10} /><Wifi size={10} /><BatteryFull size={14} /></span>
+            </div>
+
+            <div className="flex items-center gap-2 bg-[#140A3C] px-3 pb-3 pt-1 text-white">
+              <ChevronLeft size={17} className="shrink-0" />
+              <span className="grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-full bg-white">
+                <img src="/favicon.svg" alt="" className="h-7 w-7 object-contain" />
               </span>
-            </div>
-            Starting soon. Join and learn with us.
-          </Bubble>
-          <Bubble show={step >= 3}>Have a career question? Ask it in the Q&A.</Bubble>
-          <Bubble show={step >= 4} outgoing>
-            <span className="flex items-end gap-2">I'm in! 🙌 <CheckCheck size={13} className="text-sky-500" /></span>
-          </Bubble>
-          <Bubble show={step >= 5}>
-            <div className="flex items-center gap-2">
-              <span className="grid h-8 w-8 place-items-center rounded-xl bg-gradient-to-br from-[#65E8CE] to-[#12B5A0] text-white"><TrendingUp size={15} /></span>
-              <div>
-                <p className="font-bold">Learn. Connect. Grow.</p>
-                <p className="text-[10px] text-[#140A3C]/55">Your next step starts here.</p>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-xs font-bold">EleventX Community</p>
+                <p className="truncate text-[9px] text-white/75">{step < 5 ? 'typing…' : 'Event professionals · Free to join'}</p>
               </div>
+              <Video size={15} className="shrink-0" />
+              <MoreVertical size={14} className="shrink-0" />
             </div>
-          </Bubble>
-        </div>
 
-        <div aria-hidden="true" className="flex items-center gap-2 bg-[#F8F7F5] p-3">
-          <div className="flex-1 rounded-full bg-white px-4 py-2.5 text-[11px] text-[#140A3C]/40">Message</div>
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-[#140A3C] text-white"><ArrowRight size={17} /></span>
+            <div className="space-y-2 px-3 py-3 text-[#140A3C]" style={{ backgroundImage: 'radial-gradient(rgba(20,10,60,.07) 1px, transparent 1px)', backgroundSize: '16px 16px' }}>
+              <p className="mx-auto flex w-fit items-center gap-1.5 rounded-lg bg-white/80 px-2 py-1.5 text-[8px] font-semibold">
+                <Lock size={9} /> A community for event professionals
+              </p>
+              <Bubble show={step >= 1}>Welcome to EleventX! 👋</Bubble>
+              <Bubble show={step >= 2}>
+                <div className="mb-1.5 flex items-center justify-between gap-3 rounded-lg bg-[#FFF0F3] p-2 text-[10px] font-bold text-[#C81E55]">
+                  <span className="flex items-center gap-1.5"><Mic2 size={13} /> Live masterclass</span>
+                  <span aria-hidden="true" className="flex h-4 items-center gap-[2px]">
+                    {[0, 1, 2, 3, 4].map((i) => (
+                      <motion.span key={i} className="h-3 w-[2px] rounded-full bg-[#FF3D6E]" animate={reduced ? undefined : { scaleY: [0.3, 1, 0.3] }} transition={loop(0.9, i * 0.12)} />
+                    ))}
+                  </span>
+                </div>
+                Starting soon. Join and learn with us.
+              </Bubble>
+              <Bubble show={step >= 3}>Have a career question? Ask it in the Q&A.</Bubble>
+              <Bubble show={step >= 4} outgoing>
+                <span className="flex items-end gap-2">I'm in! 🙌 <CheckCheck size={13} className="text-sky-500" /></span>
+              </Bubble>
+              <Bubble show={step >= 5}>
+                <div className="flex items-center gap-2.5">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-white" style={tile('#0E9C8A', '#65E8CE')}><TrendingUp size={17} /></span>
+                  <div>
+                    <p className="font-bold">Learn. Connect. Grow.</p>
+                    <p className="text-[9px] text-[#140A3C]/70">Your next step starts here.</p>
+                  </div>
+                </div>
+              </Bubble>
+            </div>
+
+            <div aria-hidden="true" className="flex items-center gap-2 bg-[#F8F7F5] px-3 py-2">
+              <span className="flex flex-1 items-center gap-2 rounded-full bg-white px-3 py-2 text-[10px] text-[#140A3C]/50"><Smile size={14} /> Message</span>
+              <span className="grid h-8 w-8 place-items-center rounded-full bg-[#140A3C] text-white"><ArrowRight size={15} /></span>
+            </div>
+            <div className="flex justify-center bg-[#F8F7F5] pb-2 pt-1"><span className="h-1 w-20 rounded-full bg-[#140A3C]" /></div>
+
+            {/* Glass shine */}
+            <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,.16),transparent_32%)]" />
+          </div>
         </div>
       </div>
     </div>
   )
 }
 
-/* Cards that float around the phone */
-const floats = [
-  'left-0 top-[16%]',
-  'right-0 top-[42%]',
-  'left-0 bottom-[18%]',
-]
-
+/* ---------- Phone stage ---------- */
 function PhoneStage() {
   const reduced = useReducedMotion()
   const x = useMotionValue(0)
   const y = useMotionValue(0)
-  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [8, -8]), { stiffness: 100, damping: 20 })
-  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-10, 10]), { stiffness: 100, damping: 20 })
+  const spring = { stiffness: 110, damping: 25 }
+  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [6, -6]), spring)
+  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-9, 9]), spring)
+  const positions = ['left-0 top-[17%]', 'right-0 top-[45%]', 'left-0 bottom-[20%]']
 
-  function handleMove(e) {
+  const move = (e) => {
     if (reduced || e.pointerType !== 'mouse') return
     const r = e.currentTarget.getBoundingClientRect()
     x.set((e.clientX - r.left) / r.width - 0.5)
@@ -119,127 +138,142 @@ function PhoneStage() {
   }
 
   return (
-    <div onPointerMove={handleMove} onPointerLeave={() => { x.set(0); y.set(0) }}
-      className="relative mx-auto w-full min-w-0 max-w-[540px] px-2 py-6 sm:px-10">
-      <motion.div aria-hidden="true" className="absolute inset-8 rounded-full bg-gradient-to-br from-[#6A54F5]/30 via-[#FF3D6E]/20 to-[#FFB800]/35 blur-3xl"
-        animate={reduced ? undefined : { rotate: 360 }} transition={{ duration: 18, repeat: Infinity, ease: 'linear' }} />
-
-      {/* Orbit rings with a travelling dot */}
-      {[['w-[92%]', '#6A54F5', 24], ['w-[72%]', '#FF9F1A', 16]].map(([w, color, time], i) => (
-        <div key={color} aria-hidden="true" className={`absolute left-1/2 top-1/2 aspect-square -translate-x-1/2 -translate-y-1/2 ${w}`}>
-          <motion.div className="h-full w-full rounded-full border border-dashed" style={{ borderColor: `${color}55` }}
-            animate={reduced ? undefined : { rotate: i ? -360 : 360 }} transition={{ duration: time, repeat: Infinity, ease: 'linear' }}>
-            <span className="absolute -top-1.5 left-1/2 h-3 w-3 rounded-full" style={{ background: color, boxShadow: `0 0 14px ${color}` }} />
-          </motion.div>
-        </div>
-      ))}
-
-      <motion.div className="relative z-10" animate={reduced ? undefined : { y: [0, -10, 0] }} transition={loop(6)}>
-        <motion.div style={{ rotateX, rotateY, transformPerspective: 1000 }}>
+    <motion.div
+      initial={reduced ? false : { opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.25, ease }}
+      onPointerMove={move} onPointerLeave={() => { x.set(0); y.set(0) }}
+      className="relative isolate mx-auto w-full min-w-0 max-w-[520px] pb-2 pt-4 sm:py-8"
+    >
+      <motion.div animate={reduced ? undefined : { y: [0, -8, 0] }} transition={loop(6)}>
+        <motion.div style={{ rotateX: reduced ? 0 : rotateX, rotateY: reduced ? 0 : rotateY, transformPerspective: 1200 }}>
           <PhoneMockup />
         </motion.div>
       </motion.div>
 
-      {features.map(([Icon, label, color], i) => (
-        <motion.div key={label} aria-hidden="true" className={`absolute z-20 hidden sm:block ${floats[i]}`}
-          initial={reduced ? false : { opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }}
-          transition={{ type: 'spring', delay: 0.8 + i * 0.25 }}>
-          <motion.div className="flex items-center gap-2 rounded-2xl border border-white bg-white/90 p-2 pr-3 text-[11px] font-bold text-[#140A3C] shadow-[0_14px_30px_-10px_rgba(20,10,60,.3)] backdrop-blur"
-            animate={reduced ? undefined : { y: [0, i % 2 ? 10 : -10, 0] }} transition={loop(4 + i)}>
-            <span className="grid h-8 w-8 place-items-center rounded-xl text-white" style={{ background: color }}><Icon size={16} /></span>
-            {label}
+      {/* Floating brand ribbons: text only, one line each (tablet and desktop) */}
+      <div className="hidden sm:contents">
+        {features.map(([, label], i) => (
+          <motion.div key={label} className={`absolute z-20 ${positions[i]}`}
+            initial={reduced ? false : { opacity: 0, x: i === 1 ? 60 : -60 }} animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.7 + i * 0.2, ease }}>
+            <motion.div animate={reduced ? undefined : { y: [0, i % 2 ? 8 : -8, 0] }} transition={loop(4 + i, i * 0.3)}
+              className="drop-shadow-[0_12px_14px_rgba(10,5,35,.35)]">
+              <div className={`relative overflow-hidden whitespace-nowrap py-3 pl-6 pr-7 text-[13px] font-extrabold tracking-tight [clip-path:polygon(12px_0,100%_0,calc(100%-12px)_100%,0_100%)] ${ribbons[i]}`}>
+                <span aria-hidden="true" className="absolute inset-y-0 right-3 w-1.5 -skew-x-[18deg] bg-[#FFB800]" />
+                {label}
+                {!reduced && (
+                  <motion.span aria-hidden="true" className="absolute inset-y-0 left-0 w-8 -skew-x-[20deg] bg-white/35"
+                    animate={{ x: [-60, 240] }} transition={{ duration: 1.1, delay: 1.5 + i * 0.5, repeat: Infinity, repeatDelay: 3.5 }} />
+                )}
+              </div>
+            </motion.div>
           </motion.div>
-        </motion.div>
-      ))}
+        ))}
+      </div>
 
-      <div className="relative z-20 mx-auto mt-5 flex w-fit items-center gap-2 rounded-full border border-white bg-white/90 px-4 py-2.5 text-xs font-bold shadow-lg">
-        <span className="h-2 w-2 rounded-full bg-[#12B5A0] motion-safe:animate-pulse" />
+      <p className="relative z-20 mx-auto mt-5 flex w-fit items-center gap-2 rounded-full border border-[#140A3C]/10 bg-white px-5 py-2.5 text-xs font-extrabold shadow-[0_10px_25px_rgba(20,10,60,.12)]">
+        <span className="relative flex h-2 w-2">
+          <span className="absolute h-full w-full rounded-full bg-[#12B5A0] opacity-50 motion-safe:animate-ping" />
+          <span className="relative h-2 w-2 rounded-full bg-[#12B5A0]" />
+        </span>
         100% Free Community
+      </p>
+    </motion.div>
+  )
+}
+
+/* ---------- Badge ---------- */
+function HeroBadge() {
+  return (
+    <div className="inline-flex max-w-full rounded-full bg-gradient-to-r from-[#FFB800] via-[#FF3D6E] to-[#6A54F5] p-px">
+      <div className="flex min-w-0 items-center gap-2 rounded-full bg-white py-1.5 pl-1.5 pr-3 sm:gap-3 sm:pr-4">
+        <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-[#140A3C] px-2.5 py-1.5 text-[10px] font-extrabold text-[#FFB800] sm:text-xs">
+          <Sparkles size={12} aria-hidden="true" /> FREE
+        </span>
+        <span className="min-w-0 text-left text-[11px] font-bold leading-snug text-[#602866] sm:text-[13px]">Where Event Professionals Learn, Connect &amp; Grow.</span>
       </div>
     </div>
   )
 }
 
-function HeroBadge() {
+/* ---------- Icon boxes ---------- */
+function FeatureCards() {
+  const reduced = useReducedMotion()
   return (
-    <span className="mb-4 inline-flex max-w-full rounded-full bg-gradient-to-r from-[#FFB800] via-[#FF3D6E] to-[#6A54F5] p-[2px] shadow-[0_12px_32px_-8px_rgba(106,84,245,.45)]">
-      <span className="flex items-center gap-2.5 rounded-full bg-white py-1.5 pl-1.5 pr-4">
-        <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-[#140A3C] px-3 py-1.5 text-[11px] font-extrabold text-[#FFB800]">
-          <Sparkles size={13} aria-hidden="true" /> FREE
-        </span>
-        <span className="text-left text-[11px] font-bold leading-snug text-[#602866] sm:text-base">Where Event Professionals Learn, Connect &amp; Grow.</span>
-      </span>
-    </span>
+    <ul className="mx-auto grid w-full max-w-[540px] grid-cols-3 gap-2 sm:gap-3.5 lg:mx-0">
+      {features.map(([Icon, label, a, b], i) => (
+        <motion.li key={label} className="min-w-0"
+          initial={reduced ? false : { opacity: 0, y: 30, rotateX: -35 }} animate={{ opacity: 1, y: 0, rotateX: 0 }}
+          transition={{ duration: 0.8, delay: 0.45 + i * 0.12, ease }}>
+          <motion.div whileHover={reduced ? undefined : { y: -7 }} whileTap={reduced ? undefined : { scale: 0.95 }}
+            className="h-full p-[2px]"
+            style={{ background: `linear-gradient(160deg,${a},${a}33 45%,${b})`, clipPath: cutCorner }}>
+            <div className="flex h-full flex-col items-center justify-center bg-white px-1.5 py-2.5 sm:px-3 sm:py-4" style={{ clipPath: cutCorner }}>
+              <span aria-hidden="true" className="hidden h-12 w-12 place-items-center text-white sm:grid" style={{ ...tile(a, b), clipPath: cutCorner }}>
+                <Icon className="h-6 w-6" />
+              </span>
+              <p className="text-center text-[11px] font-extrabold leading-[1.35] sm:mt-3 sm:text-[13px]">{label}</p>
+            </div>
+          </motion.div>
+        </motion.li>
+      ))}
+    </ul>
   )
 }
 
+/* ---------- Hero ---------- */
 export default function Hero() {
   const reduced = useReducedMotion()
-  const rise = (delay) => ({
-    initial: reduced ? false : { opacity: 0, y: 24 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.7, delay, ease },
-  })
-  const shimmer = {
-    animate: reduced ? undefined : { backgroundPosition: ['0% 50%', '200% 50%'] },
-    transition: { duration: 5, repeat: Infinity, ease: 'linear' },
-    className: 'bg-[linear-gradient(90deg,#002f83,#6A54F5,#602866,#002f83)] bg-[length:200%_100%] bg-clip-text text-transparent',
-  }
+  const rise = (delay = 0) => ({ initial: reduced ? false : { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, delay, ease } })
 
   return (
-    <section id="top" className="hero relative isolate overflow-hidden pb-8 pt-20 sm:pt-28">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(rgba(20,10,60,.045)_1px,transparent_1px),linear-gradient(90deg,rgba(20,10,60,.045)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
+    <section id="top" className="relative isolate w-full overflow-hidden bg-[#FFF8EE] pb-6 pt-20 text-[#140A3C] sm:pb-12 sm:pt-24 lg:pb-14 lg:pt-28">
+      {/* Sharp X-inspired shapes in brand colours */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <motion.span className="absolute right-0 top-0 h-full w-full bg-[linear-gradient(160deg,#140A3C,#002f83_55%,#602866)] [clip-path:polygon(0_72%,100%_60%,100%_100%,0_100%)] lg:w-[46%] lg:[clip-path:polygon(28%_0,100%_0,100%_100%,0_100%)]"
+          initial={reduced ? false : { opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1, ease }} />
+        <motion.span className="absolute right-0 top-[58%] h-[14%] w-[45%] bg-[#ff8000] [clip-path:polygon(35%_0,100%_0,65%_100%,0_100%)] lg:right-[34%] lg:top-0 lg:h-[34%] lg:w-[14%]"
+          animate={reduced ? undefined : { y: [0, -8, 0] }} transition={loop(6)} />
+        <motion.span className="absolute bottom-0 left-0 h-24 w-24 bg-[#FFB800] [clip-path:polygon(0_20%,100%_100%,0_100%)] lg:h-40 lg:w-40"
+          animate={reduced ? undefined : { x: [0, 8, 0] }} transition={loop(7)} />
+      </div>
 
-      <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-8 px-4 sm:px-9 lg:grid-cols-[1.15fr_1fr] lg:px-12">
+      <div className="mx-auto grid w-full max-w-[1320px] grid-cols-1 items-center gap-8 px-4 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:px-12 xl:gap-14">
         <div className="min-w-0 text-center lg:text-left">
           <HeroBadge />
-          <h1 className="mt-4 font-display text-[clamp(1.75rem,8.4vw,3.75rem)] font-extrabold leading-[1.1] tracking-[-.05em] lg:text-[clamp(2.6rem,4.45vw,3.75rem)]">
+
+          <h1 className="mt-5 font-display text-[clamp(1.75rem,8vw,3.7rem)] font-extrabold leading-[1.13] tracking-[-0.055em] sm:mt-6 lg:text-[clamp(2.4rem,4.15vw,3.9rem)]">
             <motion.span {...rise(0.1)} className="block">You're working hard.</motion.span>
-            <motion.span {...rise(0.25)} className="block"><motion.span {...shimmer}>Is your career</motion.span></motion.span>
-            <motion.span {...rise(0.4)} className="block">
-              <span className="relative inline-block">
-                <motion.span {...shimmer}>moving forward?</motion.span>
-                <svg aria-hidden="true" viewBox="0 0 300 14" className="absolute -bottom-3 right-0 w-3/4">
-                  <motion.path d="M2 12 Q150 -5 298 8" fill="none" stroke="#ff8000" strokeWidth="4" strokeLinecap="round"
-                    initial={reduced ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.1, delay: 0.8, ease }} />
+            <motion.span {...rise(0.2)} className={`block ${gradientText}`}>Is your career</motion.span>
+            <motion.span {...rise(0.3)} className="block">
+              <span className="relative inline-block pb-3">
+                <span className={gradientText}>moving forward?</span>
+                <svg aria-hidden="true" viewBox="0 0 320 16" preserveAspectRatio="none" className="absolute bottom-0 right-0 h-[9px] w-[90%] overflow-visible sm:h-3">
+                  <motion.path d="M3 12 C90 -2 215 -1 317 8" fill="none" stroke="#ff8000" strokeWidth="3.5" strokeLinecap="round"
+                    initial={reduced ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.2, delay: 0.65, ease }} />
                 </svg>
               </span>
             </motion.span>
           </h1>
-          <motion.p {...rise(0.55)} className="mx-auto mt-6 max-w-lg text-base font-medium sm:text-xl lg:mx-0">Build skills for your next role with a free WhatsApp community for event professionals.</motion.p>
 
-          {/* Feature cards */}
-          <ul className="mx-auto my-8 grid max-w-lg grid-cols-3 gap-2 sm:gap-3 lg:mx-0">
-            {features.map(([Icon, label, color], i) => (
-              <motion.li key={label} {...rise(0.7 + i * 0.12)} className="min-w-0">
-                <div className="group relative flex h-full flex-col items-center overflow-hidden rounded-2xl border bg-white/80 px-2 py-4 shadow-[0_12px_28px_-16px_rgba(20,10,60,.35)] backdrop-blur transition duration-300 hover:-translate-y-1.5" style={{ borderColor: `${color}33` }}>
-                  <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 origin-left scale-x-50 transition-transform duration-300 group-hover:scale-x-100" style={{ background: color }} />
-                  <span aria-hidden="true" className="grid h-11 w-11 place-items-center rounded-2xl transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 sm:h-12 sm:w-12" style={{ background: `${color}18`, color }}>
-                    <Icon size={24} strokeWidth={1.8} />
-                  </span>
-                  <p className="mt-3 text-[11px] font-bold leading-tight text-[#140A3C] [text-wrap:balance] sm:text-[13px]">{label}</p>
-                </div>
-              </motion.li>
-            ))}
-          </ul>
+          <motion.p {...rise(0.4)} className="mx-auto mt-3 max-w-[500px] text-[15px] font-semibold leading-[1.55] sm:mt-5 sm:text-lg lg:mx-0 lg:text-xl">
+            Learn, ask and grow in a <strong className="bg-[linear-gradient(transparent_62%,rgba(255,184,0,.5)_62%)] font-extrabold">free WhatsApp community</strong>.
+          </motion.p>
 
-          {/* Buttons */}
-          <motion.div {...rise(1)} className="mx-auto flex max-w-lg flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center lg:mx-0 lg:justify-start">
-            <motion.div className="relative flex overflow-hidden rounded-full shadow-[0_16px_34px_-8px_rgba(255,128,0,.7)]" whileHover={{ y: -3 }} whileTap={{ scale: 0.97 }}>
-              <Cta className="min-h-[56px] w-full justify-center !rounded-full !bg-[linear-gradient(90deg,#FFB800,#FF8A1A)] !px-8 !text-[#140A3C] ![clip-path:none]" />
-              {!reduced && (
-                <motion.span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/55 to-transparent"
-                  animate={{ x: ['-150%', '450%'] }} transition={{ duration: 1.1, repeat: Infinity, repeatDelay: 2.5 }} />
-              )}
+          <div className="my-4 sm:my-7"><FeatureCards /></div>
+
+          <motion.div {...rise(0.75)} className="mx-auto flex w-full max-w-[540px] flex-col gap-2.5 sm:flex-row lg:mx-0">
+            <motion.div whileTap={reduced ? undefined : { scale: 0.98 }} className="group relative flex min-w-0 overflow-hidden sm:flex-1">
+              <Cta className="min-h-[52px] w-full justify-center" />
+              <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-[150%] -skew-x-12 bg-gradient-to-r from-transparent via-white/50 to-transparent transition-transform duration-700 motion-safe:group-hover:translate-x-[450%]" />
             </motion.div>
-            <a href="#inside" className="group flex min-h-[56px] items-center justify-center gap-3 rounded-full border border-[#140A3C]/15 bg-white/80 pl-6 pr-2 text-sm font-bold text-[#140A3C] transition-colors duration-300 hover:border-[#6A54F5]">
-              Explore the community
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#140A3C] text-white transition-colors group-hover:bg-[#6A54F5]">
-                <ArrowDown size={17} aria-hidden="true" className="transition-transform group-hover:translate-y-0.5" />
-              </span>
+
+            <a href="#inside" style={{ clipPath: cutCorner }} className="group flex min-h-[44px] min-w-0 items-center gap-2 bg-white py-1 pl-5 pr-1 text-[13px] font-extrabold sm:min-h-[52px] sm:flex-1">
+              <span className="flex-1 text-center">Explore the community</span>
+              <span className="grid h-9 w-9 shrink-0 place-items-center bg-[#140A3C] text-white group-hover:bg-[#602866] sm:h-11 sm:w-11"><ArrowDown size={16} aria-hidden="true" /></span>
             </a>
           </motion.div>
         </div>
+
         <PhoneStage />
       </div>
     </section>
