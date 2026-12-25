@@ -2,7 +2,7 @@ import { MotionConfig } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import AboutUs from './components/about'
-import Video from './components/Video'
+import Video from './components/video'
 import Problem from './components/Problem'
 import Idea from './components/Idea'
 import Inside from './components/Inside'
@@ -17,6 +17,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <Navbar />
+
       <main>
         <Hero />
         <AboutUs />
